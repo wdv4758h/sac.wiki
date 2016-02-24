@@ -1,0 +1,282 @@
+========================================
+SAC
+========================================
+
+
+.. contents:: Table of Contents
+
+
+
+Goal
+========================================
+
+* multithread support
+* arbitrary-precision arithmetic
+* Simplification support
+* JIT for expression
+    - call rustc
+    - try LLVM JIT lib ?
+* Rust codegen with Generic and Trait
+* GPU support
+    - OpenCL 2
+    - CUDA
+* cowork with SymPy to get performance improvement
+
+Features
+========================================
+
+Multithread
+------------------------------
+
+
+GPGPU
+------------------------------
+
++----------------+---------+
+| GPGPU          | Support |
++========+=======+=========+
+|        |  2.1  |         |
+| OpenCL +-------+---------+
+|        |  1.2  |         |
++--------+-------+---------+
+| CUDA           |         |
++----------------+---------+
+
+
+JIT
+------------------------------
+
+LLVM MCJIT for expression
+
+
+Codegen
+------------------------------
+
+Rust
+++++++++++++++++++++
+
+
+
+SymPy integration
+------------------------------
+
+play nice with others
+
+
+Jupyter kernel
+------------------------------
+
+
+Design
+========================================
+
+AST
+------------------------------
+
+Elements
+++++++++++++++++++++
+
+(has unicode mapping)
+
+* Integer (ℤ)
+    - i64
+    - num::BigInt
+* Positive Integer (ℕ)
+    - u64
+    - num::BigUInt
+* Float (ℝ)
+    - f64
+    - ?
+* Complex (ℂ)
+
+
+Node
+++++++++++++++++++++
+
+* Function
+    - caller type
+    - callee type
+* Generic
+    - template
+* Constants
+    - PI
+    - EULER
+    - given number
+
+
+Utilties
+++++++++++++++++++++
+
+* log
+* dump
+
+
+Simplification
+++++++++++++++++++++
+
+* Algorithm
+    - groebner basis algorithm
+
+* basic ops simp
+* trig simp
+* expand
+* other simp methods
+
+
+Codegen
+------------------------------
+
+* vectorize support
+* GPU support
+* testing support
+
+.. code-block:: rust
+
+    let x = symbol('x');    // support char and string
+    let expression = x + 1;
+    codegen(("add", expression), "Rust", "docs", ((0, 1),
+                                                 (1, 2),
+                                                 (2, 3)))
+
+    // =>
+
+    /// docs
+    ///
+    /// assert(add(0), 1);
+    /// assert(add(1), 2);
+    /// assert(add(2), 3);
+    fn add(x: i64) -> i64 {
+        x + 1
+    }
+
+
+Languages
+++++++++++++++++++++
+
+* C
+* C++
+* Rust
+* Rust with Python binding
+* Python
+* Fortran
+* Julia
+* OpenCL
+* OpenCL with Python binding
+* OpenCL with Rust binding
+* CUDA
+* CUDA with Rust binding
+
+
+Macros
+------------------------------
+
+math
+
+.. code-block:: rust
+
+    math![
+        a ∈ ℤ
+    ]
+
+    let a = symbol('a', ast::ℝ)
+
+    // symbol(SymbolName: String, SymbolType, SymbolTypeInstance)
+    // symbol('a', ast::ℤ)
+    // symbol('a', ast::ℤ, i64)
+
+    // error message :
+    // this can indecate wrong expression or unsupport in this implementation (PRs well come)
+
+
+var
+
+.. code-block:: rust
+
+    var!(a)
+
+    // let a = symbol('a', ast::Generic)
+
+
+dump_to_ast
+
+.. code-block:: rust
+
+    // will use in testing
+    dump_to_ast!(
+        "Add\n"
+        "|-Symbol x\n"
+        "`-Const 1\n"
+    )
+
+    // Add(Symbol('x'), Const(1))
+
+
+TDD
+========================================
+
+* doctest
+* interface test
+* how to test Rust macro ?
+
+
+Language Wrappers
+========================================
+
+(generator ?)
+(expose all capability)
+
+* C
+* C++
+* Python
+* Julia
+* Fortran
+
+
+Math Libraries Support
+========================================
+
+* BLAS
+* LAPACK
+
+* ArrayFire
+
+* NumPy ?
+
+
+Benchmark
+========================================
+
+
+New Features
+========================================
+
+* test
+* bench
+* doc
+* language wrapper
+
+
+Cloud Compute Backend
+========================================
+
+* AWS
+* GCE
+
+
+License
+========================================
+
+GPLv3
+
+
+Related Work
+========================================
+
+* https://gist.github.com/vks/099fa3fd9e7e15045743
+* https://gist.github.com/huyng/65a88779684b3e6fa9e9
+
+
+Reference
+========================================
+
+* `Wikipedia - List of computer algebra systems <https://en.wikipedia.org/wiki/List_of_computer_algebra_systems>`_
